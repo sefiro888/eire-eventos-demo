@@ -355,4 +355,14 @@ def portada_telon():
     return pagina
 
 
-PAGINAS = {"index": portada, "index-pendulo": portada_pendulo, "index-telon": portada_telon, "sobre-laura": sobre_laura, "contacto": contacto}
+# La portada oficial es la variante "telón" (la que gustó). Se deja también en su
+# propia URL por compatibilidad, y las otras dos variantes quedan solo como comparación,
+# sin enlazar desde ningún sitio.
+PAGINAS = {
+    "index": portada_telon,
+    "index-telon": portada_telon,
+    "index-clasico": portada,
+    "index-pendulo": portada_pendulo,
+    "sobre-laura": sobre_laura,
+    "contacto": contacto,
+}

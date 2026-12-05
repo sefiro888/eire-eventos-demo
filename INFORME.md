@@ -25,15 +25,16 @@ En 2026 Vérida ha girado hacia **"estrategia para negocios en crecimiento"**: p
 4. **Confusión de marca**: seis perfiles (cuatro Instagram de Eire, uno de Vérida y Facebook), dos logos y ninguna web que explique la relación entre las dos marcas. El Instagram de Eire enlaza a estudioverida.com, que no habla de bodas.
 5. Tiene muy buen material sin aprovechar: bodas en Escocia y Galicia, testimonios, prensa (destacado "Eire en Hola!" y artículo en hola.com/novias) y retratos profesionales recientes.
 
-## La demo: 16 páginas
+## La demo: 19 páginas
 
 Es una sola web con dos "casas". Cada servicio tiene su propia página.
 
 | Página | Qué tiene |
 |---|---|
-| `index.html` | Portada partida (Eire en color a la izquierda, Vérida en blanco y negro a la derecha), sección puente con Laura que explica cada marca, escaparate de los servicios de Eire, escaparate de Vérida, Laura, testimonio y llamada a contactar |
-| `index-pendulo.html` | Variante de la portada en pruebas: la línea entre las dos casas es el cordón de un medallón (E de un lado, EV del otro) que se balancea, se puede arrastrar y va cambiando las frases de cada casa. Idea inspirada en el componente "Pendulum Wipe Hero" de 21st.dev; antes de publicarla, revisar su licencia |
-| `index-telon.html` | Variante de la portada en pruebas, más tranquila que la del péndulo: una costura vertical dorada se desliza de una casa a otra y se detiene unos 6 segundos en cada una. La casa del fondo queda como una franja con su nombre en vertical; se puede arrastrar la joya, tocarla o elegir abajo |
+| `index.html` | Portada oficial, la variante "telón": una costura vertical dorada se desliza de una casa a otra y se detiene unos 6 segundos en cada una. La casa del fondo queda como una franja con su nombre en vertical. En el ordenador se puede arrastrar la joya, tocarla o elegir abajo; en el móvil, tocar la joya o deslizar el dedo por la foto cambia de casa (se abre directamente en Eire, sin pasar primero por las dos a la vez). Debajo sigue la sección puente con Laura, el escaparate de servicios de cada casa, Laura, testimonio y llamada a contactar |
+| `index-telon.html` | La misma portada telón, en su propia dirección (por si algún enlace la usaba) |
+| `index-clasico.html` | La portada partida original (Eire en color a la izquierda, Vérida en blanco y negro a la derecha), guardada solo para comparar; no está enlazada desde ningún sitio |
+| `index-pendulo.html` | Otra variante en pruebas: la línea entre las dos casas es el cordón de un medallón que se balancea. Se descartó porque mareaba al moverse; se guarda solo para comparar. Idea inspirada en el componente "Pendulum Wipe Hero" de 21st.dev; antes de publicarla de verdad, revisar su licencia |
 | `eire.html` | Inicio de Eire Eventos: servicios, Escocia y Galicia, proceso, galería, testimonios |
 | `eire-diseno-decoracion.html` | Diseño y decoración |
 | `eire-organizacion.html` | Organización integral |

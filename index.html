@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilo.css">
 <link rel="stylesheet" href="css/lujo.css">
+<link rel="stylesheet" href="css/telon.css">
 </head>
 <body class="tema-eire" data-heroe="si">
 
@@ -64,24 +65,49 @@
 
 <main id="contenido">
 
-<section class="portada" aria-label="Elige casa">
-  <a class="casa casa-eire" href="eire.html">
-    <img class="fondo" src="img/eire-hero.jpg" alt="Pareja de novios caminando por las Highlands escocesas">
-    <img class="logo" src="img/logo-eire-monograma.png" alt="">
-    <h1 class="nombre">Eire<br>Eventos</h1>
-    <p class="que">Bodas y eventos de lujo, cuidados hasta el último detalle.</p>
-    <p class="donde">Galicia, Barcelona y Escocia</p>
-    <span class="entrar">Entrar en Eire Eventos</span>
-  </a>
-  <a class="casa casa-verida" href="verida.html">
-    <img class="fondo" src="img/verida-hero.jpg" alt="Laura Leal, fundadora de Estudio Vérida">
-    <img class="logo" src="img/logo-verida-blanco.png" alt="">
-    <p class="nombre">Estudio<br>Vérida</p>
-    <p class="que">Estrategia y dirección creativa para negocios que quieren dar el siguiente paso.</p>
-    <p class="donde">Presencial y online</p>
-    <span class="entrar">Entrar en Estudio Vérida</span>
-  </a>
-  <span class="costura" aria-hidden="true"></span>
+
+<section class="telon" id="telon" data-casa="eire" aria-label="Elige casa">
+  <h1 class="oculto">Laura Leal: Eire Eventos y Estudio Vérida</h1>
+  
+  <div class="cara cara-eire activa">
+    <div class="marco"><img src="img/eire-hero.jpg" alt="Pareja de novios caminando por las Highlands escocesas"></div>
+    <div class="contenido">
+      <img class="sello-cara" src="img/logo-eire-monograma.png" alt="">
+      <p class="casa-nombre">Eire Eventos</p>
+      <p class="frase" data-frases="[&quot;Vuestra boda,\nsin preocupaciones.&quot;, &quot;De los pazos\na las Highlands.&quot;, &quot;Cada detalle,\ncon alma.&quot;]"><span>Vuestra boda,</span><span>sin preocupaciones.</span></p>
+      <p class="bajada">Bodas y eventos de lujo en Galicia, Barcelona y Escocia.</p>
+      <a class="entrar-casa" href="eire.html">Entrar en Eire Eventos</a>
+    </div>
+    <button class="rotulo" type="button" data-ir="eire">Eire Eventos</button>
+  </div>
+  <div class="sombra-telon" aria-hidden="true"></div>
+  
+  <div class="cara cara-verida activa">
+    <div class="marco"><img src="img/verida-hero.jpg" alt="Laura Leal, fundadora de Estudio Vérida"></div>
+    <div class="contenido">
+      <img class="sello-cara" src="img/logo-verida-blanco.png" alt="">
+      <p class="casa-nombre">Estudio Vérida</p>
+      <p class="frase" data-frases="[&quot;¿Tu negocio\npide más?&quot;, &quot;Que tu marca\nesté a tu altura.&quot;, &quot;Estrategia\ncon alma.&quot;]"><span>¿Tu negocio</span><span>pide más?</span></p>
+      <p class="bajada">Estrategia y dirección creativa para negocios que quieren crecer.</p>
+      <a class="entrar-casa" href="verida.html">Entrar en Estudio Vérida</a>
+    </div>
+    <button class="rotulo" type="button" data-ir="verida">Estudio Vérida</button>
+  </div>
+  <div class="costura-viva">
+    <span class="hilo" aria-hidden="true"></span>
+    <button class="joya" type="button" aria-label="Desliza para pasar de Eire Eventos a Estudio Vérida">
+      <span class="joya-halo" aria-hidden="true"></span>
+      <span class="joya-cara joya-e" aria-hidden="true"><img src="img/logo-eire-monograma.png" alt=""></span>
+      <span class="joya-cara joya-v" aria-hidden="true"><img src="img/logo-verida-blanco.png" alt=""></span>
+      <span class="joya-corte" aria-hidden="true"></span>
+      <svg class="joya-aro" viewBox="0 0 64 64" aria-hidden="true"><circle class="aro-fondo" cx="32" cy="32" r="31"/><circle class="aro-tiempo" cx="32" cy="32" r="31" pathLength="1"/></svg>
+    </button>
+  </div>
+  <div class="indice" role="group" aria-label="Elige casa">
+    <button type="button" data-ir="eire" aria-pressed="false">Eire Eventos</button>
+    <span class="indice-linea" aria-hidden="true"><span></span></span>
+    <button type="button" data-ir="verida" aria-pressed="false">Estudio Vérida</button>
+  </div>
 </section>
 
 <section class="puente mas-aire">
@@ -175,5 +201,6 @@
 
 
 <script src="js/main.js"></script>
+<script src="js/telon.js"></script>
 </body>
 </html>
