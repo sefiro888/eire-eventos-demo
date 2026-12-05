@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laura Leal | Eire Eventos y Estudio Vérida</title>
+<meta name="description" content="Dos casas, una misma mirada. Eire Eventos: bodas y eventos de lujo en Galicia, Barcelona y Escocia. Estudio Vérida: estrategia y dirección creativa para negocios que quieren dar el siguiente paso.">
+<link rel="icon" href="img/logo-eire-monograma.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --niebla:#ECEEE8;      /* Eire: bruma gallega */
+  --niebla-2:#E1E4DC;
+  --musgo:#3F4B3A;       /* Eire: musgo, pazos y highlands */
+  --oro:#A8834F;         /* Eire: dorado del monograma */
+  --tinta:#23261F;
+  --negro:#000;          /* Vérida: el negro del EV */
+  --hueso:#F1EFEA;       /* Vérida: texto sobre negro */
+  --ceniza:#9B978F;
+  --display:"Bodoni Moda", "Didot", Georgia, serif;
+  --texto:"Instrument Sans", system-ui, sans-serif;
+  --ancho:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{font-family:var(--texto);font-size:1.0625rem;line-height:1.6;color:var(--tinta);background:var(--niebla);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+.envoltorio{max-width:var(--ancho);margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
+.saltar{position:absolute;left:-999px;top:0;background:#fff;padding:.6rem 1rem;z-index:100}
+.saltar:focus{left:1rem;top:1rem}
+
+/* ---------- Cabecera ---------- */
+.cabecera{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:1.1rem clamp(1.25rem,4vw,3rem);color:#fff;transition:background .35s,color .35s,padding .35s}
+.cabecera.solida{background:rgba(236,238,232,.94);backdrop-filter:blur(10px);color:var(--tinta);padding-block:.7rem}
+.cabecera.solida.oscura{background:rgba(0,0,0,.9);color:var(--hueso)}
+.firma{font-family:var(--display);font-style:italic;font-size:1.45rem;text-decoration:none;letter-spacing:.01em}
+.menu{display:flex;gap:clamp(1rem,2.4vw,2.2rem);list-style:none;font-size:.95rem}
+.menu a{text-decoration:none;padding-block:.3rem;border-bottom:1px solid transparent}
+.menu a:hover{border-color:currentColor}
+.menu .boton-menu{border:1px solid currentColor;padding:.35rem .95rem;border-radius:2rem}
+.menu .boton-menu:hover{background:currentColor}
+.menu .boton-menu:hover span{color:var(--niebla);mix-blend-mode:normal}
+.cabecera.solida.oscura .menu .boton-menu:hover span{color:#000}
+.cabecera:not(.solida) .menu .boton-menu:hover span{color:#000}
+@media (max-width:760px){.menu li:not(:last-child){display:none}}
+
+/* ---------- Portada: dos casas ---------- */
+.portada{height:100svh;min-height:620px;display:flex;position:relative;background:#000}
+.casa{position:relative;flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(1.5rem,4vw,3.5rem);color:#fff;text-decoration:none;transition:flex-grow .7s cubic-bezier(.2,.7,.2,1)}
+.casa img.fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.casa::after{content:"";position:absolute;inset:0;pointer-events:none}
+.casa-eire::after{background:linear-gradient(180deg,rgba(20,26,18,.38) 0%,rgba(20,26,18,0) 18%,rgba(20,26,18,.1) 40%,rgba(20,26,18,.8) 100%)}
+.casa-verida img.fondo{filter:grayscale(1) contrast(1.08) brightness(.9);object-position:50% 20%}
+.casa-verida::after{background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,.08) 42%,rgba(0,0,0,.85) 100%)}
+.casa>*:not(.fondo){position:relative;z-index:1}
+@media (hover:hover) and (min-width:861px){
+  .portada:hover .casa{flex-grow:.8}
+  .portada .casa:hover,.portada .casa:focus-visible{flex-grow:1.35}
+  .casa:hover img.fondo{transform:scale(1.03)}
+}
+.casa .logo{height:clamp(64px,8vw,96px);width:auto;align-self:flex-start;margin-bottom:1.4rem}
+.casa-verida .logo{height:clamp(52px,6.4vw,78px)}
+.casa .nombre{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,5.4vw,4.9rem);line-height:.98;letter-spacing:-.015em}
+.casa .que{font-size:clamp(1rem,1.3vw,1.15rem);max-width:30ch;margin-top:.9rem;opacity:.92}
+.casa .donde{font-size:.9rem;margin-top:.35rem;opacity:.7}
+.casa .entrar{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.6rem;font-size:.95rem;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:.2rem;align-self:flex-start}
+.costura{position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.35);z-index:2;pointer-events:none;transition:left .7s cubic-bezier(.2,.7,.2,1)}
+@media (max-width:860px){
+  .portada{flex-direction:column;height:auto;min-height:0}
+  .casa{min-height:82svh}
+  .costura{display:none}
+}
+
+/* ---------- Bloques comunes ---------- */
+section{position:relative}
+.titulo{font-family:var(--display);font-weight:400;letter-spacing:-.012em;line-height:1.05}
+.t-xl{font-size:clamp(2.5rem,5.6vw,5rem)}
+.t-l{font-size:clamp(2rem,3.8vw,3.2rem)}
+.t-m{font-size:clamp(1.45rem,2.2vw,1.9rem)}
+.entradilla{font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.55;max-width:56ch}
+.mas-aire{padding-block:clamp(4.5rem,10vw,8.5rem)}
+
+/* ---------- Puente: ¿qué casa es la tuya? ---------- */
+.puente{background:var(--niebla)}
+.puente-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.puente .retrato{aspect-ratio:4/5;object-fit:cover;width:100%;filter:grayscale(.15)}
+.puente h2{margin-bottom:1.6rem}
+.puente .entradilla+.entradilla{margin-top:1rem}
+.eleccion{margin-top:2.6rem;display:grid;gap:0;border-top:1px solid rgba(35,38,31,.2)}
+.eleccion a{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center;padding:1.35rem 0;border-bottom:1px solid rgba(35,38,31,.2);text-decoration:none;transition:padding .3s}
+.eleccion a:hover{padding-left:.6rem}
+.eleccion img{width:54px;height:54px;object-fit:contain}
+.eleccion .eleccion-verida img{background:#000;padding:10px;border-radius:50%}
+.eleccion strong{display:block;font-family:var(--display);font-weight:400;font-size:1.45rem;line-height:1.2}
+.eleccion span{font-size:.98rem;color:#5b5f55}
+@media (max-width:860px){.puente-grid{grid-template-columns:1fr}.puente .retrato{aspect-ratio:3/2;object-position:50% 25%}}
+
+/* ---------- EIRE ---------- */
+.eire{background:var(--niebla-2)}
+.eire-apertura{display:grid;grid-template-columns:1fr 1fr;min-height:92vh}
+.eire-apertura .foto{position:relative;overflow:hidden}
+.eire-apertura .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.eire-apertura .texto{background:var(--musgo);color:#EEF0E9;padding:clamp(2.5rem,7vw,6.5rem);display:flex;flex-direction:column;justify-content:center}
+.eire-apertura .logo{width:118px;margin-bottom:2.2rem}
+.eire-apertura .titulo{margin-bottom:1.8rem}
+.eire-apertura p{max-width:46ch;color:#D9DED2}
+.eire-apertura p+p{margin-top:1rem}
+.eire-apertura .cita-propia{margin-top:2.2rem;padding-left:1.1rem;border-left:1px solid var(--oro);font-family:var(--display);font-style:italic;font-size:1.25rem;color:#fff}
+@media (max-width:860px){.eire-apertura{grid-template-columns:1fr}.eire-apertura .foto{min-height:62vh}}
+
+.servicios{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1.5rem,3vw,2.5rem)}
+.servicios-cabeza{grid-column:1/6}
+.servicios-cabeza p{margin-top:1.2rem;max-width:42ch;color:#4c5147}
+.servicios-lista{grid-column:7/13;list-style:none;border-top:1px solid rgba(63,75,58,.3)}
+.servicios-lista li{padding:1.5rem 0;border-bottom:1px solid rgba(63,75,58,.3);display:grid;grid-template-columns:1fr 1.25fr;gap:1.5rem}
+.servicios-lista h3{font-family:var(--display);font-weight:400;font-size:1.45rem;line-height:1.2;color:var(--musgo)}
+.servicios-lista p{font-size:.98rem;color:#4c5147}
+@media (max-width:860px){.servicios-cabeza,.servicios-lista{grid-column:1/-1}.servicios-lista li{grid-template-columns:1fr;gap:.4rem}}
+
+/* Escocia: banda a sangre */
+.escocia{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.escocia>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.escocia::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,20,14,.72) 0%,rgba(16,20,14,.25) 60%,rgba(16,20,14,0) 100%)}
+.escocia .envoltorio{position:relative;z-index:1;width:100%;padding-block:clamp(3rem,8vw,6rem)}
+.escocia .titulo{max-width:14ch}
+.escocia p{max-width:44ch;margin-top:1.4rem;color:#E8EBE3}
+.sedes{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem;list-style:none}
+.sedes li{border:1px solid rgba(255,255,255,.5);border-radius:2rem;padding:.35rem 1rem;font-size:.92rem}
+
+/* Proceso (es una secuencia real) */
+.proceso{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.25rem,3vw,2.5rem);margin-top:3.5rem;list-style:none;counter-reset:paso}
+.proceso li{counter-increment:paso;border-top:1px solid var(--musgo);padding-top:1.2rem}
+.proceso li::before{content:counter(paso);font-family:var(--display);font-size:2.6rem;line-height:1;color:var(--oro);display:block;margin-bottom:1rem}
+.proceso h3{font-family:var(--display);font-weight:400;font-size:1.35rem;margin-bottom:.5rem;color:var(--musgo)}
+.proceso p{font-size:.97rem;color:#4c5147}
+@media (max-width:860px){.proceso{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.proceso{grid-template-columns:1fr}}
+
+/* Galería */
+.galeria-cabeza{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:2.4rem}
+.galeria-cabeza p{max-width:40ch;color:#4c5147}
+.galeria{columns:3 300px;column-gap:14px}
+.galeria button{all:unset;display:block;cursor:zoom-in;margin-bottom:14px;break-inside:avoid;overflow:hidden;position:relative}
+.galeria button:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+.galeria img{width:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .4s}
+.galeria button:hover img{transform:scale(1.03)}
+.visor{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;margin:0}
+.visor::backdrop{background:rgba(14,17,12,.94)}
+.visor[open]{display:flex;align-items:center;justify-content:center}
+.visor img{max-width:min(92vw,1100px);max-height:86vh;object-fit:contain}
+.visor .cerrar,.visor .flecha{position:fixed;background:none;border:0;color:#fff;font:inherit;cursor:pointer;padding:.8rem 1rem;opacity:.85}
+.visor .cerrar{top:1rem;right:1rem;font-size:.95rem;border:1px solid rgba(255,255,255,.4);border-radius:2rem;padding:.4rem 1rem}
+.visor .flecha{top:50%;transform:translateY(-50%);font-family:var(--display);font-size:2.4rem}
+.visor .ant{left:.5rem}.visor .sig{right:.5rem}
+
+/* Historias reales */
+.historias{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1.5rem,4vw,3.5rem) clamp(2rem,6vw,5rem);margin-top:3rem}
+.historia{border-top:1px solid rgba(63,75,58,.35);padding-top:1.4rem}
+.historia .iniciales{font-family:var(--display);font-size:2.4rem;color:var(--musgo);line-height:1}
+.historia .lugar{font-size:.92rem;color:var(--oro);margin:.4rem 0 .9rem}
+.historia p{color:#4c5147;max-width:52ch}
+@media (max-width:760px){.historias{grid-template-columns:1fr}}
+
+/* Empresa */
+.empresa{background:var(--niebla)}
+.empresa-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1rem,2vw,1.5rem);align-items:start}
+.empresa-texto{grid-column:1/6;position:sticky;top:6rem}
+.empresa-texto p{margin-top:1.2rem;color:#4c5147;max-width:44ch}
+.empresa-texto ul{list-style:none;margin-top:1.6rem;border-top:1px solid rgba(63,75,58,.3)}
+.empresa-texto li{padding:.8rem 0;border-bottom:1px solid rgba(63,75,58,.3);font-size:.98rem}
+.empresa-fotos{grid-column:7/13;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.empresa-fotos img{width:100%;height:100%;object-fit:cover}
+.empresa-fotos .ancha{grid-column:1/-1;aspect-ratio:16/10}
+.empresa-fotos .alta{aspect-ratio:4/5}
+@media (max-width:860px){.empresa-texto,.empresa-fotos{grid-column:1/-1;position:static}}
+
+/* Testimonios */
+.voces{background:var(--musgo);color:#EEF0E9}
+.voces .titulo{color:#fff}
+.voces-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);margin-top:3rem}
+.voces blockquote{font-family:var(--display);font-size:clamp(1.15rem,1.5vw,1.35rem);line-height:1.45}
+.voces-grid figure:first-child blockquote{font-size:clamp(1.4rem,2.1vw,1.85rem);line-height:1.35}
+.voces figcaption{margin-top:1.1rem;font-size:.92rem;color:#C9D0BF}
+.voces figcaption::before{content:"";display:inline-block;width:1.6rem;height:1px;background:var(--oro);vertical-align:middle;margin-right:.7rem}
+.prensa{margin-top:clamp(3rem,7vw,5rem);padding-top:2rem;border-top:1px solid rgba(255,255,255,.2);display:flex;flex-wrap:wrap;gap:1rem 3rem;align-items:baseline}
+.prensa p{font-size:.95rem;color:#C9D0BF}
+.prensa strong{font-family:var(--display);font-weight:400;font-size:1.5rem;color:#fff}
+@media (max-width:860px){.voces-grid{grid-template-columns:1fr}}
+
+/* ---------- VÉRIDA ---------- */
+.verida{background:var(--negro);color:var(--hueso)}
+.verida .titulo{color:#fff}
+.verida-apertura{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.verida-apertura .logo{width:110px;margin-bottom:2.6rem}
+.verida-apertura .entradilla{color:#C9C6C0;margin-top:1.8rem}
+.verida-apertura figure{position:relative}
+.verida-apertura figure img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1)}
+.verida-apertura figcaption{font-size:.85rem;color:var(--ceniza);margin-top:.7rem}
+@media (max-width:860px){.verida-apertura{grid-template-columns:1fr}}
+
+.verida-frase{padding-block:clamp(4rem,10vw,8rem);text-align:center}
+.verida-frase p{font-family:var(--display);font-size:clamp(2rem,4.6vw,4.1rem);line-height:1.12;max-width:20ch;margin:0 auto;color:#fff}
+.verida-frase span{display:block;font-family:var(--texto);font-size:.95rem;color:var(--ceniza);margin-top:1.6rem}
+
+.verida-servicios{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid rgba(241,239,234,.18)}
+.verida-servicio{padding:clamp(1.8rem,4vw,3rem) clamp(0rem,3vw,2.5rem) clamp(1.8rem,4vw,3rem) 0;border-bottom:1px solid rgba(241,239,234,.18)}
+.verida-servicio:nth-child(odd){border-right:1px solid rgba(241,239,234,.18)}
+.verida-servicio:nth-child(even){padding-left:clamp(1.25rem,3vw,2.5rem)}
+.verida-servicio h3{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,2.2vw,1.95rem);line-height:1.15;color:#fff;margin-bottom:1rem}
+.verida-servicio p{color:#B8B4AD;max-width:46ch}
+.verida-servicio ul{list-style:none;margin-top:1rem;color:#B8B4AD;font-size:.97rem}
+.verida-servicio li{padding:.25rem 0}
+.verida-servicio li::before{content:"";display:inline-block;width:.9rem;height:1px;background:#6f6b65;vertical-align:middle;margin-right:.7rem}
+@media (max-width:760px){.verida-servicios{grid-template-columns:1fr}.verida-servicio:nth-child(odd){border-right:0}.verida-servicio:nth-child(even){padding-left:0}}
+
+.metodo{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.25rem,3vw,2.5rem);list-style:none;counter-reset:m;margin-top:3rem}
+.metodo li{counter-increment:m;padding-top:1.2rem;border-top:1px solid rgba(241,239,234,.3)}
+.metodo li::before{content:counter(m);font-family:var(--display);font-size:2.6rem;line-height:1;display:block;margin-bottom:1rem;color:#fff}
+.metodo h3{font-family:var(--display);font-weight:400;font-size:1.35rem;color:#fff;margin-bottom:.4rem}
+.metodo p{font-size:.97rem;color:#B8B4AD}
+@media (max-width:860px){.metodo{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.metodo{grid-template-columns:1fr}}
+
+.verida-mosaico{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:clamp(3rem,7vw,5rem)}
+.verida-mosaico figure{position:relative;overflow:hidden}
+.verida-mosaico img{width:100%;height:100%;object-fit:cover}
+.verida-mosaico figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.4rem 1rem .9rem;font-size:.88rem;color:#fff;background:linear-gradient(180deg,transparent,rgba(0,0,0,.75))}
+.vm-1{grid-column:1/6;grid-row:span 2}
+.vm-2{grid-column:6/9;aspect-ratio:3/4}
+.vm-3{grid-column:9/13;aspect-ratio:3/4}
+.vm-4{grid-column:6/13;aspect-ratio:16/8}
+.vm-1 img{filter:grayscale(1)}
+@media (max-width:760px){.vm-1,.vm-2,.vm-3,.vm-4{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}}
+
+/* ---------- Laura ---------- */
+.laura{background:var(--hueso);color:var(--tinta)}
+.laura-grid{display:grid;grid-template-columns:5fr 6fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.laura-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%}
+.laura h2{margin-bottom:1.8rem}
+.laura p{max-width:54ch;color:#46493f}
+.laura p+p{margin-top:1rem}
+.laura .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.4rem;border-top:1px solid rgba(35,38,31,.2);padding-top:1.4rem}
+.laura .tres strong{display:block;font-family:var(--display);font-weight:400;font-size:1.3rem}
+.laura .tres span{font-size:.92rem;color:#6a6d63}
+@media (max-width:860px){.laura-grid{grid-template-columns:1fr}.laura-grid img{aspect-ratio:4/3}}
+
+/* ---------- Contacto ---------- */
+.contacto{background:var(--niebla)}
+.contacto-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(2rem,6vw,6rem)}
+.contacto .datos{margin-top:2rem;display:grid;gap:.9rem;font-size:1.02rem}
+.contacto .datos a{text-decoration:none;border-bottom:1px solid rgba(35,38,31,.25)}
+.contacto .datos a:hover{border-color:var(--tinta)}
+.cuentas{margin-top:2.2rem;display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.5rem;font-size:.95rem}
+.cuentas a{text-decoration:none}
+.cuentas a span{display:block;font-size:.85rem;color:#6a6d63}
+form{background:#fff;padding:clamp(1.5rem,4vw,2.8rem)}
+fieldset{border:0}
+legend{font-family:var(--display);font-size:1.5rem;margin-bottom:1.1rem}
+.opciones{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1.6rem}
+.opciones label{position:relative;cursor:pointer}
+.opciones input{position:absolute;opacity:0}
+.opciones span{display:block;border:1px solid #c9ccc3;padding:.9rem .8rem;font-size:.95rem;line-height:1.3;text-align:center;transition:background .25s,border-color .25s,color .25s}
+.opciones input:checked+span{background:var(--musgo);border-color:var(--musgo);color:#fff}
+.opciones input[value="marca"]:checked+span{background:#000;border-color:#000}
+.opciones input:focus-visible+span{outline:2px solid var(--oro);outline-offset:2px}
+.campo{display:grid;gap:.35rem;margin-bottom:1.1rem}
+.campo label{font-size:.9rem;color:#5b5f55}
+.campo input,.campo textarea{font:inherit;border:0;border-bottom:1px solid #b9bdb2;padding:.55rem 0;background:transparent;color:var(--tinta)}
+.campo input:focus,.campo textarea:focus{outline:none;border-color:var(--musgo)}
+.campo textarea{min-height:6.5rem;resize:vertical}
+.enviar{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-top:1.6rem}
+.btn{font:inherit;font-size:1rem;cursor:pointer;border:1px solid var(--musgo);background:var(--musgo);color:#fff;padding:.85rem 1.5rem;border-radius:2rem;text-decoration:none}
+.btn:hover{background:#2f392b}
+.btn-sec{background:transparent;color:var(--musgo)}
+.btn-sec:hover{background:var(--niebla)}
+.aviso{font-size:.85rem;color:#6a6d63;margin-top:1rem}
+@media (max-width:860px){.contacto-grid{grid-template-columns:1fr}.opciones{grid-template-columns:1fr}}
+
+/* ---------- Pie ---------- */
+.pie{background:#000;color:#8f8b84;padding-block:3rem;font-size:.9rem}
+.pie .envoltorio{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem;align-items:center}
+.pie .logos{display:flex;gap:1.6rem;align-items:center}
+.pie .logos img{height:44px;width:auto}
+.pie a{text-decoration:none}
+.pie a:hover{color:#fff}
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera" id="cabecera">
+  <a class="firma" href="#inicio">Laura Leal</a>
+  <nav aria-label="Principal">
+    <ul class="menu">
+      <li><a href="#eire">Eire Eventos</a></li>
+      <li><a href="#verida">Estudio Vérida</a></li>
+      <li><a href="#laura">Sobre Laura</a></li>
+      <li><a class="boton-menu" href="#contacto"><span>Hablemos</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="contenido">
+
+<!-- PORTADA: las dos casas, lado a lado -->
+<section class="portada" id="inicio" aria-label="Elige casa">
+
+  <a class="casa casa-eire" href="#eire">
+    <img class="fondo" src="img/eire-hero.jpg" alt="Pareja de novios caminando por las Highlands escocesas">
+    <img class="logo" src="img/logo-eire-monograma.png" alt="">
+    <h1 class="nombre">Eire<br>Eventos</h1>
+    <p class="que">Bodas y eventos de lujo, cuidados hasta el último detalle.</p>
+    <p class="donde">Galicia, Barcelona y Escocia</p>
+    <span class="entrar">Ver bodas y eventos</span>
+  </a>
+
+  <a class="casa casa-verida" href="#verida">
+    <img class="fondo" src="img/verida-hero.jpg" alt="Laura Leal, fundadora de Estudio Vérida">
+    <img class="logo" src="img/logo-verida-blanco.png" alt="">
+    <p class="nombre">Estudio<br>Vérida</p>
+    <p class="que">Estrategia y dirección creativa para negocios que quieren dar el siguiente paso.</p>
+    <p class="donde">Presencial y online</p>
+    <span class="entrar">Ver cómo trabajamos</span>
+  </a>
+  <span class="costura" aria-hidden="true"></span>
+</section>
+
+<!-- PUENTE: qué es cada casa -->
+<section class="puente mas-aire">
+  <div class="envoltorio puente-grid">
+    <img class="retrato" src="img/verida-laura-sonrisa.jpg" alt="Laura Leal sonriendo, retrato en blanco y negro" loading="lazy">
+    <div>
+      <h2 class="titulo t-l">Soy Laura. Llevo años creando experiencias, y hoy lo hago desde dos casas.</h2>
+      <p class="entradilla">Eire nació de mi pasión por las bodas y los eventos. Vérida nace de todo lo que aprendí por el camino: que una marca, como un evento, funciona cuando cada detalle tiene sentido.</p>
+      <p class="entradilla">Las dos comparten equipo, criterio y forma de trabajar. Cambia lo que vienes a crear.</p>
+      <div class="eleccion">
+        <a href="#eire">
+          <img src="img/logo-eire-monograma.png" alt="">
+          <div><strong>Te casas o celebras algo importante</strong><span>Eire Eventos organiza tu boda o el evento de tu empresa.</span></div>
+        </a>
+        <a href="#verida" class="eleccion-verida">
+          <img src="img/logo-verida-blanco.png" alt="">
+          <div><strong>Tu negocio necesita dirección</strong><span>Estudio Vérida trabaja tu estrategia, tu marca y cómo vendes.</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= EIRE ======================= -->
+<div class="eire" id="eire">
+
+  <section class="eire-apertura" aria-labelledby="eire-titulo">
+    <div class="foto"><img src="img/eire-escocia-abrazo.jpg" alt="Novios abrazados frente a una casa de piedra en Escocia" loading="lazy"></div>
+    <div class="texto">
+      <img class="logo" src="img/logo-eire.png" alt="Eire Eventos">
+      <h2 class="titulo t-xl" id="eire-titulo">Bodas que se sienten. Eventos que se recuerdan.</h2>
+      <p>Tratamos cada boda como un proyecto único. Diseñamos, organizamos y coordinamos cada detalle para que vosotros solo tengáis que disfrutar.</p>
+      <p>Lo cuidamos todo con intención: la estética, el ritmo, la luz. Y también lo que no se ve pero se percibe: los aromas, el entorno, la atmósfera.</p>
+      <p class="cita-propia">Lo organizamos y lo disfrutamos como si fuera nuestro.</p>
+    </div>
+  </section>
+
+  <section class="mas-aire">
+    <div class="envoltorio servicios">
+      <div class="servicios-cabeza">
+        <h2 class="titulo t-l">Qué hacemos por vosotros</h2>
+        <p>Podéis contar con nosotras para todo el camino o solo para la parte que necesitéis. Siempre con un plan B preparado, porque aquí no se deja nada al azar.</p>
+      </div>
+      <ul class="servicios-lista">
+        <li><h3>Diseño y decoración</h3><p>Buscamos vuestro estilo, la paleta de color y un hilo conductor para toda la boda. Proponemos, montamos y decoramos cada rincón.</p></li>
+        <li><h3>Organización integral</h3><p>Lugar, proveedores, presupuesto y calendario. Nos encargamos de todo para que no tengáis que preocuparos por nada.</p></li>
+        <li><h3>Coordinación del día</h3><p>Estamos allí de principio a fin para que todo salga como lo soñasteis, con o sin lluvia.</p></li>
+        <li><h3>Bodas de destino</h3><p>Castillos escoceses, Edimburgo, pazos gallegos o cualquier lugar del mundo, con proveedores de confianza en cada sitio.</p></li>
+        <li><h3>Eventos de empresa</h3><p>Presentaciones de producto, lanzamientos de marca, nuevas colecciones y cierres de año.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="escocia" aria-labelledby="escocia-titulo">
+    <img src="img/eire-escocia-novia.jpg" alt="Novia con el viento en el pelo en un paisaje de Escocia" loading="lazy">
+    <div class="envoltorio">
+      <h2 class="titulo t-xl" id="escocia-titulo">De los pazos gallegos a las Highlands</h2>
+      <p>Eire significa raíces celtas. Por eso organizamos bodas en Galicia y también en Escocia, donde tenemos un pedacito del corazón, proveedores maravillosos y lugares de cuento.</p>
+      <ul class="sedes" aria-label="Dónde trabajamos">
+        <li>Galicia</li><li>Barcelona</li><li>Madrid</li><li>Edimburgo</li><li>Escocia</li><li>Cualquier lugar del mundo</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="mas-aire">
+    <div class="envoltorio">
+      <h2 class="titulo t-l">Así trabajamos</h2>
+      <ol class="proceso">
+        <li><h3>Nos conocemos</h3><p>Nos contáis cómo sois y cómo imagináis el día. Sin prisa y las veces que haga falta.</p></li>
+        <li><h3>Diseñamos el hilo</h3><p>Estilo, colores y concepto. Una idea que acompaña a toda la boda y habla de vosotros.</p></li>
+        <li><h3>Elegimos con vosotros</h3><p>Lugar y proveedores ajustados a vuestro presupuesto, entre profesionales que conocemos bien.</p></li>
+        <li><h3>Vivís el día</h3><p>Coordinamos todo en directo. Vosotros solo disfrutáis con vuestra familia y amigos.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="mas-aire" style="padding-top:0" aria-labelledby="galeria-titulo">
+    <div class="envoltorio">
+      <div class="galeria-cabeza">
+        <h2 class="titulo t-l" id="galeria-titulo">Bodas Eire</h2>
+        <p>Algunos de los momentos que hemos tenido la suerte de diseñar. Toca cualquier foto para verla grande.</p>
+      </div>
+      <div class="galeria" id="galeria">
+        <button type="button"><img src="img/eire-highlands.jpg" alt="Novios en las Highlands" loading="lazy"></button>
+        <button type="button"><img src="img/eire-mesa-otono.jpg" alt="Mesa de banquete con decoración de otoño y velas" loading="lazy"></button>
+        <button type="button"><img src="img/eire-bosque.jpg" alt="Novia con cola larga en un bosque" loading="lazy"></button>
+        <button type="button"><img src="img/eire-luces.jpg" alt="Novios bajo guirnaldas de luces por la noche" loading="lazy"></button>
+        <button type="button"><img src="img/eire-escocia-casa.jpg" alt="Novios frente a una casa blanca en un valle de Escocia" loading="lazy"></button>
+        <button type="button"><img src="img/eire-flores.jpg" alt="Gran arreglo floral colgante" loading="lazy"></button>
+        <button type="button"><img src="img/eire-nueva-york.jpg" alt="Postboda en Nueva York bajo un puente" loading="lazy"></button>
+        <button type="button"><img src="img/eire-claustro.jpg" alt="Novios en un claustro de piedra" loading="lazy"></button>
+        <button type="button"><img src="img/eire-velas.jpg" alt="Rincón decorado con velas y flores" loading="lazy"></button>
+        <button type="button"><img src="img/eire-lago.jpg" alt="Novios paseando junto a un lago" loading="lazy"></button>
+        <button type="button"><img src="img/eire-ventana.jpg" alt="Novia de espaldas frente a una ventana" loading="lazy"></button>
+        <button type="button"><img src="img/eire-mesa-pampas.jpg" alt="Mesa con plumas de pampa y botellas" loading="lazy"></button>
+        <button type="button"><img src="img/eire-silueta.jpg" alt="Silueta de los novios en la puerta de un pazo" loading="lazy"></button>
+        <button type="button"><img src="img/eire-mar.jpg" alt="Vestido de novia frente al mar" loading="lazy"></button>
+        <button type="button"><img src="img/eire-banquete-pinar.jpg" alt="Banquete al aire libre en un pinar" loading="lazy"></button>
+        <button type="button"><img src="img/eire-noche.jpg" alt="Beso de los novios de noche" loading="lazy"></button>
+        <button type="button"><img src="img/eire-velo.jpg" alt="Novia con el vestido al viento" loading="lazy"></button>
+        <button type="button"><img src="img/eire-edimburgo.jpg" alt="Novios en una calle de Edimburgo" loading="lazy"></button>
+        <button type="button"><img src="img/eire-piedra.jpg" alt="Novia junto a un muro de piedra al atardecer" loading="lazy"></button>
+        <button type="button"><img src="img/eire-pareja.jpg" alt="Pareja abrazada" loading="lazy"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mas-aire" style="padding-top:0" aria-labelledby="historias-titulo">
+    <div class="envoltorio">
+      <h2 class="titulo t-l" id="historias-titulo">Historias que guardamos</h2>
+      <div class="historias">
+        <article class="historia">
+          <p class="iniciales">T&amp;A</p>
+          <p class="lugar">Monasterio de Samos y Pazo de Treilán, Lugo</p>
+          <p>Una boda elegante con inspiración en los bosques gallegos. Ceremonia en el monasterio y celebración en el pazo.</p>
+        </article>
+        <article class="historia">
+          <p class="iniciales">G&amp;S</p>
+          <p class="lugar">Boda íntima y postboda en Nueva York</p>
+          <p>Querían una boda muy suya. Sus amigos aparecieron vestidos de los Vengadores, y después cruzaron el océano para su postboda en Nueva York.</p>
+        </article>
+        <article class="historia">
+          <p class="iniciales">R&amp;I</p>
+          <p class="lugar">Un antes y un después</p>
+          <p>Una novia muy especial y una boda cuidada al milímetro, que acabó publicada en blogs de bodas nacionales.</p>
+        </article>
+        <article class="historia">
+          <p class="iniciales">P&amp;S</p>
+          <p class="lugar">Con vistas al mar</p>
+          <p>Una boda hecha a la medida de su pueblo y de su gente, con invitados que la convirtieron en una fiesta inolvidable.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="empresa mas-aire" aria-labelledby="empresa-titulo">
+    <div class="envoltorio empresa-grid">
+      <div class="empresa-texto">
+        <h2 class="titulo t-l" id="empresa-titulo">Eventos de empresa con la misma delicadeza</h2>
+        <p>Un evento bien pensado habla más de una marca que cien publicaciones. Lo diseñamos para que posicione, refuerce vuestra reputación y cree relaciones reales.</p>
+        <ul>
+          <li>Presentaciones y lanzamientos de producto</li>
+          <li>Desfiles y nuevas colecciones</li>
+          <li>Cierres de año y celebraciones de equipo</li>
+          <li>Jornadas, networking y congresos</li>
+        </ul>
+      </div>
+      <div class="empresa-fotos">
+        <img class="ancha" src="img/empresa-invernadero.jpg" alt="Evento con invitados en un invernadero con lámpara de araña" loading="lazy">
+        <img class="alta" src="img/empresa-mesa.jpg" alt="Mesa larga preparada para una cena de empresa" loading="lazy">
+        <img class="alta" src="img/empresa-noche.jpg" alt="Invitados conversando en un evento de noche" loading="lazy">
+        <img class="ancha" src="img/empresa-photocall.jpg" alt="Photocall en un evento de moda nupcial" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="voces mas-aire" aria-labelledby="voces-titulo">
+    <div class="envoltorio">
+      <h2 class="titulo t-l" id="voces-titulo">Lo que dicen de Eire</h2>
+      <div class="voces-grid">
+        <figure>
+          <blockquote>«Cada movimiento ha sido supervisado con mucho mimo. No hubiese sido posible si quien llevase el timón del barco no hubieses sido tú.»</blockquote>
+          <figcaption>Estrella Rodríguez Queijas</figcaption>
+        </figure>
+        <figure>
+          <blockquote>«Su organización y su pasión por lo que hace. Ella misma transmite esa pasión por todo lo que hace.»</blockquote>
+          <figcaption>Ana Mancebo</figcaption>
+        </figure>
+        <figure>
+          <blockquote>«Excelente profesional y mejor persona. Un placer trabajar contigo.»</blockquote>
+          <figcaption>Juan Forján</figcaption>
+        </figure>
+      </div>
+      <div class="prensa">
+        <p>Nuestras bodas han salido en</p>
+        <strong>¡Hola! Novias</strong>
+        <strong>Zankyou</strong>
+        <p>y en blogs de bodas nacionales</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= VÉRIDA ======================= -->
+<div class="verida" id="verida">
+  <section class="mas-aire" aria-labelledby="verida-titulo">
+    <div class="envoltorio verida-apertura">
+      <div>
+        <img class="logo" src="img/logo-verida-blanco.png" alt="Estudio Vérida">
+        <h2 class="titulo t-l" id="verida-titulo" style="font-size:clamp(2.3rem,4.4vw,3.9rem)">Tu negocio ya ha llegado lejos. ¿Y si ahora elevamos su valor?</h2>
+        <p class="entradilla">Estudio Vérida acompaña a negocios en crecimiento a mejorar su posicionamiento, cómo se perciben y la experiencia que ofrecen, para atraer a un cliente de mayor nivel.</p>
+        <p class="entradilla">No somos una agencia más. No llegamos para hacer cosas: llegamos para pensar con tu empresa.</p>
+      </div>
+      <figure>
+        <img src="img/verida-laura-camisa.jpg" alt="Laura Leal sentada, retrato en blanco y negro" loading="lazy">
+        <figcaption>Laura Leal, fundadora</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="verida-frase envoltorio">
+    <p>Muchas empresas no están fallando. Están mal enfocadas.</p>
+    <span>Venden y trabajan mucho, pero su marca no está a la altura de lo que son.</span>
+  </section>
+
+  <section class="mas-aire" style="padding-top:0" aria-labelledby="verida-serv">
+    <div class="envoltorio">
+      <h2 class="titulo t-l" id="verida-serv" style="margin-bottom:2.6rem">En qué te ayudamos</h2>
+      <div class="verida-servicios">
+        <article class="verida-servicio">
+          <h3>Estrategia y posicionamiento de marca</h3>
+          <p>No es hacerlo más bonito. Es hacerlo más claro, más sólido y más rentable.</p>
+          <ul><li>Redefinir tu visión</li><li>Ordenar tus servicios</li><li>Clarificar tu propuesta de valor</li><li>Mejorar cómo te presentas y cómo vendes</li></ul>
+        </article>
+        <article class="verida-servicio">
+          <h3>Mentorías y dirección creativa</h3>
+          <p>Acompañamiento personalizado, también online, para ordenar ideas y lanzar con intención.</p>
+          <ul><li>Mentorías estratégicas</li><li>Sesiones intensivas de enfoque</li><li>Acompañamiento en ventas</li><li>Dirección creativa de lanzamientos</li></ul>
+        </article>
+        <article class="verida-servicio">
+          <h3>Eventos boutique y experiencias de marca</h3>
+          <p>Eventos con sentido estratégico, no por imagen. Cuidados, coherentes con tu marca y pensados para generar relaciones reales.</p>
+          <ul><li>Presentaciones y cierres de año</li><li>Networking y masterclass</li><li>Kits premium y ediciones sensoriales</li></ul>
+        </article>
+        <article class="verida-servicio">
+          <h3>Gestión y apoyo operativo</h3>
+          <p>Nos integramos como una extensión de tu negocio. Sin ruido, sin fricción, haciendo que las cosas pasen.</p>
+          <ul><li>Asistencia virtual y office management</li><li>Agendas, clientes y procesos internos</li><li>Refuerzo en vacaciones o picos de trabajo</li></ul>
+        </article>
+      </div>
+
+      <h2 class="titulo t-l" style="margin-top:clamp(4rem,9vw,7rem)">Cómo trabajamos</h2>
+      <ol class="metodo">
+        <li><h3>Analizamos</h3><p>Tu propuesta, tu momento y lo que te frena.</p></li>
+        <li><h3>Definimos</h3><p>El enfoque: qué ofreces, a quién y por qué deberían elegirte.</p></li>
+        <li><h3>Ajustamos</h3><p>Cómo te presentas al mercado, desde el mensaje hasta la imagen.</p></li>
+        <li><h3>Alineamos</h3><p>Mensaje, estructura y forma de vender, para crecer con criterio.</p></li>
+      </ol>
+
+      <div class="verida-mosaico">
+        <figure class="vm-1"><img src="img/verida-laura-sentada.jpg" alt="Laura Leal pensativa, retrato en blanco y negro" loading="lazy"></figure>
+        <figure class="vm-2"><img src="img/verida-edimburgo.jpg" alt="Laura en una calle de Edimburgo" loading="lazy"><figcaption>Nueva oficina en Edimburgo</figcaption></figure>
+        <figure class="vm-3"><img src="img/verida-joya.jpg" alt="Anillo de diamante en su estuche" loading="lazy"><figcaption>Comunicación para Isabel Suárez Joyería</figcaption></figure>
+        <figure class="vm-4"><img src="img/verida-nordes.jpg" alt="Pasillo iluminado de una destilería" loading="lazy"><figcaption>Con proveedores como Nordés para ofrecer lo más exclusivo</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="verida-frase envoltorio" style="padding-top:0">
+    <p>Las marcas más poderosas no se fuerzan: se revelan.</p>
+    <span>Laura Leal</span>
+  </section>
+</div>
+
+<!-- ======================= LAURA ======================= -->
+<section class="laura mas-aire" id="laura" aria-labelledby="laura-titulo">
+  <div class="envoltorio laura-grid">
+    <img src="img/laura-galicia.jpg" alt="Laura Leal entre la vegetación de Galicia" loading="lazy">
+    <div>
+      <h2 class="titulo t-l" id="laura-titulo">Catalana, afincada en Galicia y con el corazón en Escocia</h2>
+      <p>Tres lugares que son mis raíces, mi presente y mi inspiración. De cada uno he aprendido algo: la fuerza del origen, la calma del ahora y la magia de los paisajes que despiertan la creatividad.</p>
+      <p>Me formé como wedding planner en Clouds Academy y uní mis años como empresaria y comercial con mi lado creativo. Así nació Eire. Y de ese recorrido, y de las personas que me han acompañado, nace Vérida.</p>
+      <p>Tengo la mente estratégica de una empresaria y el alma sensible de una creadora. Mi familia y mis valores están detrás de todo lo que hago.</p>
+      <div class="tres">
+        <div><strong>Moda</strong><span>el gusto por el detalle</span></div>
+        <div><strong>Decoración</strong><span>la belleza de los espacios</span></div>
+        <div><strong>Eventos</strong><span>la experiencia completa</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CONTACTO ======================= -->
+<section class="contacto mas-aire" id="contacto" aria-labelledby="contacto-titulo">
+  <div class="envoltorio contacto-grid">
+    <div>
+      <h2 class="titulo t-xl" id="contacto-titulo">Hablemos</h2>
+      <p class="entradilla" style="margin-top:1.4rem">Cuéntanos qué quieres crear y te respondemos personalmente.</p>
+      <div class="datos">
+        <a href="https://wa.me/34663435548">WhatsApp +34 663 43 55 48</a>
+        <a href="mailto:eventoseire@gmail.com">eventoseire@gmail.com</a>
+      </div>
+      <div class="cuentas">
+        <a href="https://www.instagram.com/eireeventos/" target="_blank" rel="noopener">@eireeventos<span>Bodas y eventos</span></a>
+        <a href="https://www.instagram.com/studioverida/" target="_blank" rel="noopener">@studioverida<span>Estrategia de marca</span></a>
+        <a href="https://www.instagram.com/eireedinburgh/" target="_blank" rel="noopener">@eireedinburgh<span>Bodas en Escocia</span></a>
+        <a href="https://www.instagram.com/eire_barcelona/" target="_blank" rel="noopener">@eire_barcelona<span>Bodas en Barcelona</span></a>
+      </div>
+    </div>
+
+    <form id="formulario" novalidate>
+      <fieldset>
+        <legend>¿Qué quieres crear?</legend>
+        <div class="opciones">
+          <label><input type="radio" name="tipo" value="boda" checked><span>Una boda</span></label>
+          <label><input type="radio" name="tipo" value="empresa"><span>Un evento de empresa</span></label>
+          <label><input type="radio" name="tipo" value="marca"><span>Trabajar mi marca o negocio</span></label>
+        </div>
+      </fieldset>
+      <div class="campo"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="name" required></div>
+      <div class="campo"><label for="detalle" id="detalle-label">Fecha y lugar aproximados</label><input id="detalle" name="detalle"></div>
+      <div class="campo"><label for="mensaje">Cuéntanos un poco más</label><textarea id="mensaje" name="mensaje"></textarea></div>
+      <div class="enviar">
+        <button class="btn" type="submit" id="btn-wa">Enviar por WhatsApp</button>
+        <button class="btn btn-sec" type="button" id="btn-mail">Enviar por email</button>
+      </div>
+      <p class="aviso" id="aviso" role="status">Se abrirá WhatsApp o tu correo con el mensaje ya escrito.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="envoltorio">
+    <div class="logos">
+      <img src="img/logo-eire-monograma.png" alt="Eire Eventos">
+      <img src="img/logo-verida-blanco.png" alt="Estudio Vérida">
+    </div>
+    <p>Dos casas, una misma mirada. Eire Eventos y Estudio Vérida son proyectos de Laura Leal.</p>
+    <p><a href="#inicio">Volver arriba</a></p>
+  </div>
+</footer>
+
+<dialog class="visor" id="visor" aria-label="Foto ampliada">
+  <button class="cerrar" type="button" id="visor-cerrar">Cerrar</button>
+  <button class="flecha ant" type="button" id="visor-ant" aria-label="Foto anterior">‹</button>
+  <img id="visor-img" alt="">
+  <button class="flecha sig" type="button" id="visor-sig" aria-label="Foto siguiente">›</button>
+</dialog>
+
+<script>
+// Cabecera: se vuelve sólida al bajar y oscura sobre Vérida
+const cab = document.getElementById('cabecera');
+const verida = document.getElementById('verida');
+function pintarCabecera(){
+  const y = window.scrollY;
+  cab.classList.toggle('solida', y > window.innerHeight * 0.85);
+  const r = verida.getBoundingClientRect();
+  cab.classList.toggle('oscura', r.top < 70 && r.bottom > 70);
+}
+window.addEventListener('scroll', pintarCabecera, {passive:true});
+pintarCabecera();
+
+// Costura de la portada: sigue al lado que se abre
+const portada = document.querySelector('.portada');
+const costura = document.querySelector('.costura');
+const casaEire = document.querySelector('.casa-eire');
+function moverCostura(){ costura.style.left = casaEire.getBoundingClientRect().width + 'px'; }
+portada.addEventListener('transitionend', moverCostura);
+portada.addEventListener('mouseover', () => requestAnimationFrame(function f(){ moverCostura(); if(portada.matches(':hover')) requestAnimationFrame(f); }));
+portada.addEventListener('mouseleave', () => setTimeout(moverCostura, 720));
+window.addEventListener('resize', moverCostura);
+
+// Visor de la galería
+const fotos = [...document.querySelectorAll('#galeria img')];
+const visor = document.getElementById('visor');
+const vImg = document.getElementById('visor-img');
+let actual = 0;
+function abrir(i){ actual = (i + fotos.length) % fotos.length; vImg.src = fotos[actual].src; vImg.alt = fotos[actual].alt; if(!visor.open) visor.showModal(); }
+fotos.forEach((img, i) => img.parentElement.addEventListener('click', () => abrir(i)));
+document.getElementById('visor-cerrar').onclick = () => visor.close();
+document.getElementById('visor-ant').onclick = () => abrir(actual - 1);
+document.getElementById('visor-sig').onclick = () => abrir(actual + 1);
+visor.addEventListener('click', e => { if(e.target === visor) visor.close(); });
+visor.addEventListener('keydown', e => { if(e.key === 'ArrowLeft') abrir(actual - 1); if(e.key === 'ArrowRight') abrir(actual + 1); });
+
+// Formulario: prepara el mensaje para WhatsApp o email
+const form = document.getElementById('formulario');
+const detalleLabel = document.getElementById('detalle-label');
+const btnWa = document.getElementById('btn-wa');
+const etiquetas = {boda:'Fecha y lugar aproximados', empresa:'Empresa y fecha aproximada', marca:'Tu negocio o marca'};
+const asuntos = {boda:'Quiero organizar mi boda', empresa:'Quiero organizar un evento de empresa', marca:'Quiero trabajar mi marca con Estudio Vérida'};
+form.addEventListener('change', () => {
+  const t = form.tipo.value;
+  detalleLabel.textContent = etiquetas[t];
+  btnWa.style.background = t === 'marca' ? '#000' : '';
+  btnWa.style.borderColor = t === 'marca' ? '#000' : '';
+});
+function componer(){
+  const t = form.tipo.value;
+  const n = form.nombre.value.trim();
+  const d = form.detalle.value.trim();
+  const m = form.mensaje.value.trim();
+  return { asunto: asuntos[t], texto: `Hola Laura, ${asuntos[t].charAt(0).toLowerCase() + asuntos[t].slice(1)}.` + (n ? `\nMe llamo ${n}.` : '') + (d ? `\n${etiquetas[t]}: ${d}` : '') + (m ? `\n\n${m}` : '') };
+}
+const aviso = document.getElementById('aviso');
+function validar(){
+  if(!form.nombre.value.trim()){ aviso.textContent = 'Escribe tu nombre para que Laura sepa quién le escribe.'; form.nombre.focus(); return false; }
+  aviso.textContent = 'Se abrirá WhatsApp o tu correo con el mensaje ya escrito.'; return true;
+}
+form.addEventListener('submit', e => {
+  e.preventDefault(); if(!validar()) return;
+  const {texto} = componer();
+  window.open('https://wa.me/34663435548?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+});
+document.getElementById('btn-mail').addEventListener('click', () => {
+  if(!validar()) return;
+  const {asunto, texto} = componer();
+  location.href = 'mailto:eventoseire@gmail.com?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(texto);
+});
+</script>
+</body>
+</html>

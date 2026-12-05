@@ -1,0 +1,65 @@
+/* ==========================================================
+   Portada con péndulo: la costura entre Eire y Vérida es el
+   cordón de un medallón que se balancea.
+   ========================================================== */
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pendulo{--g:clamp(1.25rem,4vw,3.5rem);position:relative;height:100svh;min-height:640px;overflow:hidden;background:#000;color:#fff;isolation:isolate}
+.cara{position:absolute;inset:0;overflow:hidden}
+.cara-eire{z-index:0;background:radial-gradient(70% 90% at 85% 40%,#3c4a36 0%,var(--musgo-osc) 45%,#1b2218 100%)}
+.cara-verida{z-index:2;background:radial-gradient(70% 90% at 15% 40%,#1c1c1c 0%,#050505 50%,#000 100%);clip-path:polygon(50% 0,100% 0,100% 100%,50% 100%)}
+.cara .foto{position:absolute;top:0;height:100%;object-fit:cover}
+.cara-eire .foto{left:0;width:66%;object-position:50% 50%;-webkit-mask-image:linear-gradient(90deg,#000 58%,transparent);mask-image:linear-gradient(90deg,#000 58%,transparent)}
+.cara-verida .foto{right:0;width:52%;object-position:50% 22%;filter:grayscale(1) contrast(1.08) brightness(.88);-webkit-mask-image:linear-gradient(270deg,#000 58%,transparent);mask-image:linear-gradient(270deg,#000 58%,transparent)}
+.cara::after{content:"";position:absolute;inset:0;pointer-events:none}
+.cara-eire::after{background:linear-gradient(180deg,rgba(18,24,16,.5) 0%,rgba(18,24,16,0) 22%,rgba(18,24,16,0) 42%,rgba(18,24,16,.82) 100%)}
+.cara-verida::after{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 42%,rgba(0,0,0,.85) 100%)}
+
+/* Lo que dice cada casa */
+.contenido{position:absolute;bottom:clamp(2.5rem,8vh,5.5rem);z-index:1;max-width:min(34rem,40%);display:flex;flex-direction:column}
+.cara-eire .contenido{left:var(--g);align-items:flex-start;text-align:left}
+.cara-verida .contenido{right:var(--g);align-items:flex-end;text-align:right}
+.sello-cara{height:clamp(52px,6vw,70px);width:auto;margin-bottom:1.2rem}
+.cara-verida .sello-cara{height:clamp(42px,4.8vw,56px)}
+.casa-nombre{font-size:.98rem;letter-spacing:.02em;color:rgba(255,255,255,.78)}
+.cara-eire .casa-nombre{color:#D9BC84}
+.frase{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,3.7vw,3.7rem);line-height:1.02;letter-spacing:-.015em;min-height:2.04em;margin-top:.5rem;display:flex;flex-direction:column;justify-content:flex-end}
+.frase span{display:block}
+.frase.entra span{animation:frase-entra 1s var(--curva) both}
+.frase.entra span+span{animation-delay:.08s}
+@keyframes frase-entra{from{opacity:0;transform:translateY(30%)}to{opacity:1;transform:none}}
+.contenido .bajada{margin-top:1rem;max-width:32ch;font-size:clamp(1rem,1.2vw,1.1rem);color:rgba(255,255,255,.82)}
+.entrar-casa{margin-top:1.7rem;display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;font-size:.98rem;padding:.9rem 1.6rem;border-radius:2rem;transition:transform .5s var(--curva),box-shadow .5s,background .4s}
+.entrar-casa:hover{transform:translateY(-2px)}
+.cara-eire .entrar-casa{background:linear-gradient(135deg,#D9BC84,#B08A52 55%,#8C6B3D);color:#1C2018;box-shadow:0 14px 30px -14px rgba(201,169,110,.9)}
+.cara-verida .entrar-casa{background:#fff;color:#000;box-shadow:0 14px 30px -16px rgba(255,255,255,.5)}
+
+/* Sombra que la cara de encima proyecta sobre la de debajo */
+.sombra-cordon{position:absolute;left:0;top:0;width:90px;z-index:1;transform-origin:0 0;pointer-events:none;background:linear-gradient(to left,rgba(0,0,0,.4),rgba(0,0,0,.1) 45%,rgba(0,0,0,0))}
+
+/* Cordón y medallón */
+.cordon{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
+.medallon-caja{--m:84px;position:absolute;left:0;top:0;z-index:5;opacity:0;transition:opacity .6s;filter:drop-shadow(9px 16px 12px rgba(0,0,0,.5)) drop-shadow(2px 3px 2px rgba(0,0,0,.3))}
+.pendulo.listo .medallon-caja{opacity:1}
+.medallon{position:relative;display:block;width:var(--m);height:calc(var(--m) + 16px);padding:0;margin:0;border:0;background:none;cursor:grab;touch-action:none;transform-origin:50% 2px;perspective:700px;-webkit-tap-highlight-color:transparent}
+.medallon:active{cursor:grabbing}
+.medallon:focus-visible{outline:2px solid #D9BC84;outline-offset:6px;border-radius:50%}
+.anilla{position:absolute;left:50%;top:0;width:18px;height:18px;margin-left:-9px;border-radius:50%;border:2px solid #C9A96E;box-shadow:inset 0 0 0 1px rgba(255,240,210,.5)}
+.disco{position:absolute;left:0;top:16px;width:var(--m);height:var(--m);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,1.45,.4,1)}
+.medallon[data-lado="eire"] .disco{transform:rotateY(180deg)}
+.lado{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.lado img{display:block;height:auto;pointer-events:none;-webkit-user-drag:none}
+.lado-verida{background:radial-gradient(circle at 34% 28%,#444 0%,#111 45%,#000 75%);box-shadow:inset 0 0 0 2px #B8B4AD,inset 0 0 0 6px #050505,inset 0 0 0 7px rgba(184,180,173,.55),inset -6px -8px 14px rgba(255,255,255,.08)}
+.lado-verida img{width:50%}
+.lado-eire{transform:rotateY(180deg);background:radial-gradient(circle at 34% 28%,#fffdf6 0%,#efe7d6 50%,#d8cbb0 100%);box-shadow:inset 0 0 0 2px #B08A52,inset 0 0 0 6px #f5efe2,inset 0 0 0 7px rgba(176,138,82,.6),inset -6px -8px 14px rgba(120,90,40,.18)}
+.lado-eire img{width:76%}
+.pista{position:absolute;left:50%;top:calc(var(--m) + 30px);transform:translateX(-50%);white-space:nowrap;font-size:.82rem;color:rgba(255,255,255,.85);pointer-events:none;transition:opacity .6s;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.pendulo.tocado .pista{opacity:0}
+
+@media (max-width:760px){
+  .cara .foto{width:100%;-webkit-mask-image:none;mask-image:none}
+  .cara-eire .foto{object-position:50% 50%}
+  .contenido,.cara-eire .contenido,.cara-verida .contenido{left:var(--g);right:var(--g);max-width:none;align-items:center;text-align:center}
+  .frase{font-size:clamp(2rem,9.4vw,2.7rem)}
+  .medallon-caja{--m:68px}
+}
+@media (prefers-reduced-motion:reduce){.disco,.frase.entra span{transition:none;animation:none}}

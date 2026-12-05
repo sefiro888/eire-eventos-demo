@@ -1,0 +1,9 @@
+# Material de investigación en bruto (no forma parte de la web publicada)
+assets/
+
+# Configuración local de Claude Code
+.claude/
+
+# Caché de Python
+__pycache__/
+*.pyc
