@@ -97,7 +97,7 @@ def portada_oficial():
     pagina = pagina.replace('<section class="telon"', sec + "\n\n" + '<section class="telon"', 1)
     pagina = pagina.replace('<body class="tema-eire"', '<body class="tema-eire portada-doble"', 1)
     pagina = pagina.replace("</head>", '<link rel="stylesheet" href="css/apilado.css">' + "\n" + "</head>", 1)
-    pagina = pagina.replace('<script src="js/telon.js"></script>', '<script src="js/telon.js"></script>' + "\n" + '<script src="js/apilado.js"></script>', 1)
+    pagina = pagina.replace('<script src="js/telon.js"></script>', '<script src="js/telon.js"></script>' + "\n" + '<script src="js/apilado.js"></script>' + chr(10) + '<script type="module" src="js/boton-metal.js"></script>', 1)
     return pagina
 
 

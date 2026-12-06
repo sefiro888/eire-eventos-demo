@@ -60,7 +60,7 @@ Cada página de servicio sigue la misma estructura: cabecera con foto, explicaci
 Las tipografías y los logos no cargan bien abriendo el archivo con doble clic. Arranca un servidor local desde la carpeta del proyecto y abre http://localhost:8765:
 
 ```powershell
-python -m http.server 8765 --bind 127.0.0.1
+python _generador/servir.py
 ```
 
 ### Cómo cambiar textos

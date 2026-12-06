@@ -407,3 +407,38 @@
 @keyframes brillo-wa{0%{transform:translateX(-140%) skewX(-18deg)}38%,100%{transform:translateX(340%) skewX(-18deg)}}
 .panel .otros a[href^="https://wa.me"]:hover,.panel .otros a[href^="https://wa.me"]:focus-visible,.panel .otros a[href^="https://wa.me"]:active{color:#1d1604;transform:translateY(-2px);background:linear-gradient(135deg,#FFF8D2 0%,#FAE393 24%,#EFC95A 56%,#D6A733 82%,#F2D56E 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 3px rgba(120,84,10,.25),0 20px 34px -14px rgba(240,196,74,.95)}
 @media (prefers-reduced-motion:reduce){.panel .otros a[href^="https://wa.me"]::after{animation:none}}
+
+/* ---------- Botones "Entrar en…" de la portada: cristal, filete fino y círculo con flecha ---------- */
+.telon .cara a.entrar-casa,.apilado .mitad a.entrar{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:1.1rem;padding:.38rem .38rem .38rem 1.6rem;border-radius:3rem;font-size:.78rem;font-weight:500;letter-spacing:.17em;text-transform:uppercase;text-decoration:none;background:rgba(14,16,12,.34);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2)}
+.telon .cara a.entrar-casa::before,.apilado .mitad a.entrar::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;transform:translateX(-101%);transition:transform .7s var(--curva);background:linear-gradient(100deg,rgba(255,255,255,.0),rgba(255,255,255,.2))}
+.telon .cara a.entrar-casa:hover::before,.apilado .mitad a.entrar:hover::before,.telon .cara a.entrar-casa:focus-visible::before,.apilado .mitad a.entrar:focus-visible::before{transform:none}
+.telon .cara a.entrar-casa::after,.apilado .mitad a.entrar::after{content:"";flex:none;width:2.7rem;height:2.7rem;border-radius:50%;background-repeat:no-repeat;background-position:center;background-size:46%;transition:transform .7s var(--curva),box-shadow .6s}
+.telon .cara a.entrar-casa:hover::after,.apilado .mitad a.entrar:hover::after,.telon .cara a.entrar-casa:focus-visible::after,.apilado .mitad a.entrar:focus-visible::after{transform:translateX(3px) scale(1.06)}
+/* Eire: dorado */
+.telon .cara.cara-eire a.entrar-casa,.apilado .mitad.mitad-eire a.entrar{color:#F7E9BC;border:1px solid rgba(240,210,119,.55);box-shadow:0 18px 36px -20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,246,210,.18)}
+.telon .cara.cara-eire a.entrar-casa::after,.apilado .mitad.mitad-eire a.entrar::after{background-color:#E9C75A;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F1805' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12h15M13 6l6 6-6 6'/></svg>"),linear-gradient(135deg,#FFF3BE,#F0D277 45%,#CFA133);background-size:46%,cover;box-shadow:0 0 0 1px rgba(255,246,200,.5) inset,0 8px 18px -8px rgba(236,192,70,.9)}
+/* Vérida: blanco */
+.telon .cara.cara-verida a.entrar-casa,.apilado .mitad.mitad-verida a.entrar{color:#fff;border:1px solid rgba(255,255,255,.5);box-shadow:0 18px 36px -20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.15)}
+.telon .cara.cara-verida a.entrar-casa::after,.apilado .mitad.mitad-verida a.entrar::after{background-color:#fff;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'><path d='M4 12h15M13 6l6 6-6 6'/></svg>");box-shadow:0 8px 18px -8px rgba(255,255,255,.6)}
+
+/* ---------- Botones "Entrar en…": aro de metal líquido (js/boton-metal.js) ---------- */
+.telon .cara a.entrar-casa,.apilado .mitad a.entrar,
+.telon .cara.cara-eire a.entrar-casa,.apilado .mitad.mitad-eire a.entrar,
+.telon .cara.cara-verida a.entrar-casa,.apilado .mitad.mitad-verida a.entrar{background:transparent;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:.45rem .45rem .45rem 1.8rem;box-shadow:0 22px 38px -20px rgba(0,0,0,.9)}
+.telon .cara.cara-eire a.entrar-casa,.apilado .mitad.mitad-eire a.entrar{box-shadow:0 22px 38px -20px rgba(0,0,0,.9),0 0 34px -12px rgba(240,200,90,.55)}
+.telon .cara a.entrar-casa::before,.apilado .mitad a.entrar::before{inset:2px;z-index:-1;transform:none;transition:none;background:linear-gradient(180deg,#232323 0%,#000 100%)}
+.metal-aro{position:absolute;inset:0;z-index:-2;border-radius:100px;overflow:hidden;background:linear-gradient(135deg,#6b6b6b,#bdbdbd 50%,#6b6b6b)}
+.cara-eire .metal-aro,.mitad-eire .metal-aro{background:linear-gradient(135deg,#8c6b3d,#f0d277 50%,#8c6b3d)}
+.metal-aro canvas{position:absolute!important;inset:0;width:100%!important;height:100%!important;display:block!important;border-radius:100px}
+
+/* Versión cuadrada de los botones "Entrar en…" */
+.telon .cara a.entrar-casa,.apilado .mitad a.entrar,
+.telon .cara.cara-eire a.entrar-casa,.apilado .mitad.mitad-eire a.entrar,
+.telon .cara.cara-verida a.entrar-casa,.apilado .mitad.mitad-verida a.entrar{border-radius:0;padding:.4rem .4rem .4rem 1.6rem}
+.telon .cara a.entrar-casa::before,.apilado .mitad a.entrar::before{border-radius:0}
+.telon .cara a.entrar-casa::after,.apilado .mitad a.entrar::after{border-radius:0;width:2.6rem;height:2.6rem}
+.metal-aro,.metal-aro canvas{border-radius:0}
+.cara-verida .metal-aro,.mitad-verida .metal-aro{background:linear-gradient(135deg,#8a8a8a,#f2f2f2 50%,#8a8a8a)}
+
+/* Eire: el interior del botón usa el verde musgo de la web, en lugar de negro */
+.telon .cara.cara-eire a.entrar-casa::before,.apilado .mitad.mitad-eire a.entrar::before{background:linear-gradient(180deg,#46543f 0%,#2F392B 55%,#232c20 100%)}
