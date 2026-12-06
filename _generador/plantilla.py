@@ -80,8 +80,16 @@ def cabecera(actual=""):
       <h2 style="--i:3"><a href="verida.html"><img class="panel-foto" src="img/verida-laura-negro.jpg" alt="" loading="lazy"><img src="img/logo-verida-blanco.png" alt=""><span>Estudio Vérida<small>Estrategia y dirección creativa</small></span></a></h2>
       <ul>{panel_lista(SERV_VERIDA, 4)}</ul>
     </div>
+    <div class="bloque-laura">
+      <h2 style="--i:8"><a href="sobre-laura.html"><img class="panel-foto" src="img/laura-galicia.jpg" alt="" loading="lazy"><span>Laura Leal<small>Su historia, dos casas y un mismo equipo</small></span></a></h2>
+      <ul>
+        <li style="--i:9"><a href="index.html">Inicio</a></li>
+        <li style="--i:10"><a href="sobre-laura.html">Sobre Laura</a></li>
+        <li style="--i:11"><a href="contacto.html">Contacto</a></li>
+      </ul>
+      <div class="otros"><a href="{WA}">WhatsApp</a></div>
+    </div>
   </div>
-  <div class="otros"><a href="index.html">Inicio</a><a href="sobre-laura.html">Sobre Laura</a><a href="contacto.html">Contacto</a><a href="{WA}">WhatsApp</a></div>
 </div>
 """
 

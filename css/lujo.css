@@ -442,3 +442,12 @@
 
 /* Eire: el interior del botón usa el verde musgo de la web, en lugar de negro */
 .telon .cara.cara-eire a.entrar-casa::before,.apilado .mitad.mitad-eire a.entrar::before{background:linear-gradient(180deg,#46543f 0%,#2F392B 55%,#232c20 100%)}
+
+/* Menú móvil: tercer bloque "Laura Leal" con foto y título, como Eire y Vérida */
+.panel .bloque-laura{grid-column:1/-1;background:#1f261c;padding:0 0 1.8rem}
+.panel .bloque-laura h2 a::after{background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(20,26,18,.85))}
+.panel .bloque-laura .panel-foto{object-position:50% 30%}
+.panel .bloque-laura ul{padding:0 clamp(1.25rem,5vw,2.4rem)}
+.panel .bloque-laura .otros{margin:1.4rem 0 0;padding:0 clamp(1.25rem,5vw,2.4rem)}
+.panel .bloque-laura .otros::before{display:none}
+.panel .bloque-laura .otros a[href^="https://wa.me"]{margin-top:0}
