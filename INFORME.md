@@ -31,9 +31,11 @@ Es una sola web con dos "casas". Cada servicio tiene su propia página.
 
 | Página | Qué tiene |
 |---|---|
-| `index.html` | Portada oficial, la variante "telón": una costura vertical dorada se desliza de una casa a otra y se detiene unos 6 segundos en cada una. La casa del fondo queda como una franja con su nombre en vertical. En el ordenador se puede arrastrar la joya, tocarla o elegir abajo; en el móvil, tocar la joya o deslizar el dedo por la foto cambia de casa (se abre directamente en Eire, sin pasar primero por las dos a la vez). Debajo sigue la sección puente con Laura, el escaparate de servicios de cada casa, Laura, testimonio y llamada a contactar |
+| `index.html` | Portada oficial. **En móvil (hasta 760 px de ancho) son dos mitades apiladas**: Eire en color arriba y Vérida en blanco y negro abajo; al tocar una se abre y la otra queda como banda (también se cambia deslizando arriba o abajo). **En ordenador es la variante "telón":** una costura vertical dorada se desliza de una casa a otra y se detiene unos 6 segundos en cada una. La casa del fondo queda como una franja con su nombre en vertical. En el ordenador se puede arrastrar la joya, tocarla o elegir abajo; en el móvil, tocar la joya o deslizar el dedo por la foto cambia de casa (se abre directamente en Eire, sin pasar primero por las dos a la vez). Debajo sigue la sección puente con Laura, el escaparate de servicios de cada casa, Laura, testimonio y llamada a contactar |
 | `index-telon.html` | La misma portada telón, en su propia dirección (por si algún enlace la usaba) |
 | `index-clasico.html` | La portada partida original (Eire en color a la izquierda, Vérida en blanco y negro a la derecha), guardada solo para comparar; no está enlazada desde ningún sitio |
+| `index-apilado.html` | Las mitades apiladas solas, en su propia dirección (es la versión móvil de `index.html`) |
+| `index-sellos.html` | Otra variante para móvil, no elegida: pantalla completa de una casa y dos sellos abajo para cambiar con una cortina dorada. Se guarda para comparar |
 | `index-pendulo.html` | Otra variante en pruebas: la línea entre las dos casas es el cordón de un medallón que se balancea. Se descartó porque mareaba al moverse; se guarda solo para comparar. Idea inspirada en el componente "Pendulum Wipe Hero" de 21st.dev; antes de publicarla de verdad, revisar su licencia |
 | `eire.html` | Inicio de Eire Eventos: servicios, Escocia y Galicia, proceso, galería, testimonios |
 | `eire-diseno-decoracion.html` | Diseño y decoración |

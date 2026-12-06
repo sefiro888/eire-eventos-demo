@@ -14,9 +14,10 @@ RAIZ = os.path.dirname(AQUI)
 import paginas_generales
 import paginas_eire
 import paginas_verida
+import paginas_movil
 
 total = 0
-for modulo in (paginas_generales, paginas_eire, paginas_verida):
+for modulo in (paginas_generales, paginas_eire, paginas_verida, paginas_movil):
     for nombre, funcion in modulo.PAGINAS.items():
         html = funcion()
         with open(os.path.join(RAIZ, f"{nombre}.html"), "w", encoding="utf-8", newline="\n") as f:

@@ -1,0 +1,64 @@
+/* ==========================================================
+   Portada "apilado": dos mitades, una sobre otra. Eire en color
+   arriba y Vérida en blanco y negro abajo. Al tocar una, se abre
+   y la otra se queda como una banda con su nombre.
+   ========================================================== */
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.apilado{position:relative;height:100svh;min-height:600px;display:flex;flex-direction:column;background:#000;color:#fff;overflow:hidden;isolation:isolate}
+.apilado .mitad{position:relative;flex:1 1 0;min-height:0;overflow:hidden;cursor:pointer;transition:flex-grow 1s cubic-bezier(.77,0,.18,1)}
+.apilado .mitad.abierta{flex-grow:2.5;cursor:default}
+.apilado .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s var(--curva),filter 1s}
+.apilado .mitad.abierta .foto{transform:scale(1)}
+.apilado .mitad-eire .foto{object-position:50% 35%}
+.apilado .mitad-verida .foto{object-position:50% 18%;filter:grayscale(1) contrast(1.08) brightness(.8)}
+.apilado .mitad::after{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity 1s}
+.apilado .mitad-eire::after{background:linear-gradient(180deg,rgba(16,22,14,.6) 0%,rgba(16,22,14,.05) 26%,rgba(16,22,14,.12) 45%,rgba(16,22,14,.88) 100%)}
+.apilado .mitad-verida::after{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.05) 26%,rgba(0,0,0,.12) 45%,rgba(0,0,0,.9) 100%)}
+.apilado .mitad:not(.abierta)::after{background:rgba(0,0,0,.45)}
+
+/* La costura entre las dos casas */
+.apilado .costura-a{flex:0 0 1px;position:relative;z-index:3;background:linear-gradient(90deg,rgba(217,188,132,0),#E8D3A5 18%,#E8D3A5 82%,rgba(217,188,132,0));box-shadow:0 0 14px rgba(217,188,132,.5)}
+
+.apilado .cuerpo{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4.2rem 1.6rem 1rem;transition:padding .8s var(--curva)}
+.apilado .mitad-verida .cuerpo{padding-top:1rem}
+.apilado .mitad.abierta .cuerpo{justify-content:flex-end;padding-bottom:2.2rem}
+.apilado .sello-m{height:34px;width:auto;margin-bottom:.4rem;transition:height .8s var(--curva),margin .8s var(--curva)}
+.apilado .mitad.abierta .sello-m{height:58px;margin-bottom:1.1rem}
+.apilado .nombre{font-size:.95rem;letter-spacing:.03em;color:#fff;transition:color .6s}
+.apilado .mitad-eire.abierta .nombre{color:#D9BC84}
+.apilado .mitad.abierta .nombre{color:rgba(255,255,255,.78)}
+.apilado .mitad-eire.abierta .nombre{color:#D9BC84}
+.apilado .mitad:not(.abierta) .nombre{font-family:var(--display);font-size:1.45rem}
+
+/* Lo que solo se ve con la casa abierta */
+.apilado .frase,.apilado .bajada,.apilado .entrar{max-height:0;opacity:0;overflow:hidden;margin:0;transform:translateY(14px);transition:max-height .9s var(--curva),opacity .4s ease,transform .8s var(--curva),margin .8s var(--curva)}
+.apilado .mitad.abierta .frase{max-height:12rem;opacity:1;transform:none;margin-top:.6rem;transition-delay:.3s,.5s,.5s,.3s}
+.apilado .mitad.abierta .bajada{max-height:8rem;opacity:1;transform:none;margin-top:1rem;transition-delay:.4s,.65s,.65s,.4s}
+.apilado .mitad.abierta .entrar{max-height:5rem;opacity:1;transform:none;margin-top:1.6rem;transition-delay:.5s,.8s,.8s,.5s}
+.apilado .frase{font-family:var(--display);font-weight:400;font-size:clamp(2rem,9vw,3.4rem);line-height:1.04;letter-spacing:-.015em}
+.apilado .frase span{display:block}
+.apilado .bajada{max-width:30ch;font-size:1rem;line-height:1.55;color:rgba(255,255,255,.82)}
+.apilado .entrar{display:inline-flex;text-decoration:none;font-size:.96rem;padding:.95rem 1.7rem;border-radius:2rem}
+.apilado .mitad-eire .entrar{background:linear-gradient(135deg,#D9BC84,#B08A52 55%,#8C6B3D);color:#1C2018;box-shadow:0 14px 30px -14px rgba(201,169,110,.9)}
+.apilado .mitad-verida .entrar{background:#fff;color:#000;box-shadow:0 14px 30px -16px rgba(255,255,255,.45)}
+
+/* Invitación a abrir la casa cerrada */
+.apilado .abrir{margin-top:.7rem;background:none;border:1px solid rgba(255,255,255,.55);color:#fff;font:inherit;font-size:.82rem;padding:.5rem 1.1rem;border-radius:2rem;cursor:pointer;opacity:1;max-height:3rem;transition:opacity .4s,max-height .6s var(--curva),margin .6s,padding .6s,border-width .6s;overflow:hidden}
+.apilado .abrir::after{content:"";display:inline-block;width:6px;height:6px;margin-left:.6rem;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.apilado .mitad-eire .abrir::after{transform:rotate(225deg) translate(-1px,1px)}
+.apilado .mitad.abierta .abrir{opacity:0;max-height:0;margin:0;padding-block:0;border-width:0;pointer-events:none}
+
+@media (min-width:761px){
+  .apilado{flex-direction:row}
+  .apilado .costura-a{flex:0 0 1px;background:linear-gradient(180deg,rgba(217,188,132,0),#E8D3A5 18%,#E8D3A5 82%,rgba(217,188,132,0))}
+  .apilado .cuerpo,.apilado .mitad-verida .cuerpo{padding-top:5rem}
+  .apilado .frase{font-size:clamp(2.2rem,3.6vw,3.6rem)}
+}
+@media (prefers-reduced-motion:reduce){.apilado *{transition-duration:.01s!important;transition-delay:0s!important}}
+
+/* Portada oficial: dos versiones en la misma página; se enseña una según el ancho */
+body.portada-doble .apilado{display:none}
+@media (max-width:760px){
+  body.portada-doble .apilado{display:flex}
+  body.portada-doble .telon{display:none}
+}

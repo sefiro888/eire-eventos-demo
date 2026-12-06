@@ -180,6 +180,20 @@ a{color:inherit}
   .eleccion a:hover .ir::before{transform:translateX(3px)}
   .eleccion a:hover .ir::after{transform:translate(3px,-50%) rotate(45deg)}
 }
+@media (hover:none){
+  .eleccion a.activa{color:#fff;border-color:transparent;transform:translateY(-4px);box-shadow:0 34px 60px -30px rgba(24,30,21,.65)}
+  .eleccion a.activa .velo{clip-path:inset(0)}
+  .eleccion a.activa .velo img{transform:scale(1)}
+  .eleccion a.activa::before{opacity:1}
+  .eleccion a.activa .sello{transform:rotate(-8deg) scale(1.06);border-color:#C9A96E;background:rgba(255,255,255,.95)}
+  .eleccion a.eleccion-verida.activa .sello{background:#000;border-color:rgba(255,255,255,.6)}
+  .eleccion a.activa strong,.eleccion a.activa .bajada{transform:translateX(.35rem)}
+  .eleccion a.activa .bajada{color:rgba(255,255,255,.8)}
+  .eleccion a.activa .ir{background:var(--oro);border-color:var(--oro);transform:scale(1.08)}
+  .eleccion a.eleccion-verida.activa .ir{background:#fff;border-color:#fff;color:#000}
+  .eleccion a.activa .ir::before{transform:translateX(3px)}
+  .eleccion a.activa .ir::after{transform:translate(3px,-50%) rotate(45deg)}
+}
 @media (max-width:520px){.eleccion a{grid-template-columns:auto minmax(0,1fr);padding:1.2rem}.eleccion .ir{display:none}.eleccion .sello{width:56px;height:56px}}
 @media (max-width:860px){.puente-grid{grid-template-columns:1fr}.puente .retrato{aspect-ratio:3/2;object-position:50% 25%}}
 

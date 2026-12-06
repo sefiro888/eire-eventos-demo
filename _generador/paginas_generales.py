@@ -355,11 +355,11 @@ def portada_telon():
     return pagina
 
 
-# La portada oficial es la variante "telón" (la que gustó). Se deja también en su
+# La portada oficial (index) se arma en paginas_movil.py: telón en ordenador y mitades apiladas en móvil.
+# Aquí queda el telón en su propia URL. Antes: la portada oficial era la variante "telón" (la que gustó). Se deja también en su
 # propia URL por compatibilidad, y las otras dos variantes quedan solo como comparación,
 # sin enlazar desde ningún sitio.
 PAGINAS = {
-    "index": portada_telon,
     "index-telon": portada_telon,
     "index-clasico": portada,
     "index-pendulo": portada_pendulo,

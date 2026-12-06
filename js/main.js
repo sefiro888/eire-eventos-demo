@@ -98,6 +98,12 @@
     });
   });
 
+  // En pantallas táctiles no hay hover: la tarjeta se abre sola al llegar al centro de la pantalla
+  if (matchMedia('(hover:none)').matches && 'IntersectionObserver' in window) {
+    const ioE = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('activa', e.isIntersecting)), { rootMargin: '-49% 0px -49% 0px' });
+    document.querySelectorAll('.eleccion a').forEach(a => ioE.observe(a));
+  }
+
   // La ficha del servicio y la lista de lo que incluye se presentan una sola vez, al llegar a ellas
   const resumenes = document.querySelectorAll('.resumen, .revelar');
   if ('IntersectionObserver' in window) {
