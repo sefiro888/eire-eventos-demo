@@ -135,6 +135,35 @@ VISOR = """
 </dialog>"""
 
 
+SITIO = "https://sefiro888.github.io/eire-eventos-demo/"   # dirección pública de la web (cambiar al publicar en el dominio definitivo)
+
+
+def imagen_compartir(titulo):
+    """Imagen de vista previa (WhatsApp, redes): la de cada casa, o la de las dos juntas."""
+    eire, verida = "Eire Eventos" in titulo, "Vérida" in titulo
+    return "og-eire.jpg" if eire and not verida else "og-verida.jpg" if verida and not eire else "og-portada.jpg"
+
+
+def etiquetas_compartir(titulo, descripcion):
+    img = SITIO + "img/" + imagen_compartir(titulo)
+    t = titulo.replace('"', "&quot;")
+    return f"""<meta property="og:type" content="website">
+<meta property="og:site_name" content="Laura Leal · Eire Eventos y Estudio Vérida">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="{t}">
+<meta property="og:description" content="{descripcion}">
+<meta property="og:image" content="{img}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eire Eventos y Estudio Vérida, dos casas con una misma mirada">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{t}">
+<meta name="twitter:description" content="{descripcion}">
+<meta name="twitter:image" content="{img}">
+<meta name="theme-color" content="#1f261c">"""
+
+
 def documento(titulo, descripcion, cuerpo, tema="eire", heroe=True, actual="", galeria=False):
     return f"""<!DOCTYPE html>
 <html lang="es">
@@ -143,6 +172,7 @@ def documento(titulo, descripcion, cuerpo, tema="eire", heroe=True, actual="", g
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titulo}</title>
 <meta name="description" content="{descripcion}">
+{etiquetas_compartir(titulo, descripcion)}
 <link rel="icon" href="img/logo-eire-monograma.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

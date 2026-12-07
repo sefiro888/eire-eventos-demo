@@ -83,7 +83,7 @@ def portada():
 {llamada("¿Qué quieres crear?", "Una boda, un evento o el siguiente paso de tu negocio. Cuéntanoslo y te respondemos personalmente.", "boda", foto="eire-luces")}
 """
     return documento("Laura Leal | Eire Eventos y Estudio Vérida",
-                     "Dos casas, una misma mirada. Eire Eventos: bodas y eventos de lujo. Estudio Vérida: estrategia y dirección creativa para negocios.",
+                     "Dos casas, una misma mirada. Eire Eventos: bodas y eventos de lujo en Galicia, Barcelona y Escocia. Estudio Vérida: estrategia y dirección creativa para tu negocio.",
                      cuerpo, "eire", True, "")
 
 

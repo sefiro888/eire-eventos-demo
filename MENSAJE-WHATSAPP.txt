@@ -1,0 +1,20 @@
+Hola Laura 👋
+
+Te enseño la propuesta de web que he preparado para ti. Está pensada para que Eire Eventos y Estudio Vérida vivan juntas en un solo sitio, sin perder lo que hace especial a cada una:
+
+👉 https://sefiro888.github.io/eire-eventos-demo/
+
+*La idea: dos casas, una misma mirada*
+Eire y Vérida son marcas distintas, pero detrás está la misma persona, el mismo criterio y la misma forma de trabajar. Por eso la web es una sola, con dos "casas":
+✨ *Eire Eventos*: cálida, romántica, en color. Bodas y eventos de lujo en Galicia, Barcelona y Escocia.
+🖤 *Estudio Vérida*: sobria, editorial, en blanco y negro. Estrategia y dirección creativa para negocios que quieren crecer.
+
+*Cómo funciona*
+1️⃣ *La portada* te hace elegir casa. En el móvil son dos mitades, una sobre otra: toca una y se abre con su frase y su botón. En el ordenador, una línea dorada se desliza de una casa a otra.
+2️⃣ *Cada casa tiene su propio mundo*: su inicio y una página para cada servicio (diseño y decoración, organización integral, coordinación del día B, bodas en Galicia y Escocia, eventos de empresa, extras… y en Vérida estrategia, mentorías, eventos boutique y gestión). Cada una explica qué incluye, cómo trabajas paso a paso, preguntas frecuentes y un botón para escribirte con el servicio ya elegido.
+3️⃣ *Sobre ti* cuenta tu historia y por qué existen las dos marcas.
+4️⃣ *Contacto* tiene tres caminos (boda, empresa o marca) y abre tu WhatsApp o tu email con el mensaje ya escrito, para que el primer paso sea facilísimo.
+
+Funciona igual de bien en móvil que en ordenador. Te recomiendo abrirla primero en el móvil 📱
+
+Ahora mismo es una *demo*: los textos están escritos a partir de tu web, tus publicaciones de Instagram y tus testimonios, y hay cosas que quiero confirmar contigo antes de publicarla (testimonios, preguntas frecuentes, fotos originales…). Cuéntame qué te parece y qué cambiarías 💬
